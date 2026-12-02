@@ -1,0 +1,29 @@
+[Unit]
+Description=CROUS housing alert bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=crous-bot
+Group=crous-bot
+WorkingDirectory=/opt/crous-bot
+EnvironmentFile=/opt/crous-bot/.env
+ExecStart=/opt/crous-bot/.venv/bin/python -m crous_bot
+Restart=on-failure
+RestartSec=30
+
+# Hardening: the bot only needs the network and its data folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/crous-bot/data
+
+[Install]
+WantedBy=multi-user.target

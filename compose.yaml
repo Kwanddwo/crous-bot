@@ -1,0 +1,16 @@
+services:
+  crous-bot:
+    build: .
+    image: crous-bot
+    env_file: .env
+    volumes:
+      - crous-data:/app/data
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  crous-data:
